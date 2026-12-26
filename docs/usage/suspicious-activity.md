@@ -41,6 +41,7 @@ When enabled, users will receive notifications for all types of suspicious activ
 - Multiple failed login attempts
 - Rapid location changes
 - Unusual login times (if enabled)
+- Logins through a VPN or Tor (if enabled)
 
 The notification includes details about the suspicious activity, login time, IP address, browser, and location (if available).
 
@@ -71,6 +72,53 @@ Detects logins outside of normal business hours (if enabled):
 ],
 ```
 
+### VPN and Tor
+
+Detects logins that come through a VPN or Tor. It's off by default, and nothing is looked up or sent anywhere until you set a detector:
+
+```php
+'suspicious' => [
+    'anonymous_ips' => [
+        'detector' => \Rappasoft\LaravelAuthenticationLog\Detectors\VpnDetection::class,
+        'kinds' => ['tor'], // 'vpn', 'tor', or both
+    ],
+],
+```
+
+Plenty of people use a VPN every day, so start with `['tor']` if you also send notifications.
+
+The package comes with one detector, for [VPNDetection](https://vpndetection.io). It needs an API key, and a free one is enough. Add it to `config/services.php`:
+
+```php
+'vpndetection' => [
+    'key' => env('VPNDETECTION_KEY'),
+],
+```
+
+**What leaves your application**: the IP address of the login and your API key, sent over HTTPS to `api.vpndetection.io` ([terms](https://vpndetection.io/terms), [privacy policy](https://vpndetection.io/privacy)). Nothing about the user is sent, and a private or reserved address is never looked up.
+
+**What it does to the login**: the lookup runs while the user waits. The first login from an address makes one request, which is given up after 3 seconds, and the answer is cached for an hour.
+
+**When it fails**: if the lookup fails, times out or the cache can't be reached, the login goes through, it isn't flagged and a warning is logged. After a failed lookup there are no new ones for a minute, so an outage doesn't slow down every login.
+
+#### Using another source
+
+Implement `AnonymousIpDetector` and set your class as the detector. Here with a list of Tor addresses you keep yourself, so nothing leaves the server:
+
+```php
+use Rappasoft\LaravelAuthenticationLog\Contracts\AnonymousIpDetector;
+
+class TorList implements AnonymousIpDetector
+{
+    public function detect(string $ip): array
+    {
+        return in_array($ip, file(storage_path('tor.txt'), FILE_IGNORE_NEW_LINES)) ? ['tor'] : [];
+    }
+}
+```
+
+Throw an exception when you don't know the answer. The package does the caching and keeps the login working.
+
 ## Manual Detection
 
 You can manually check for suspicious activity:
@@ -78,6 +126,9 @@ You can manually check for suspicious activity:
 ```php
 $user = User::find(1);
 $suspiciousActivities = $user->detectSuspiciousActivity();
+
+// Pass the IP address to check it for a VPN or Tor as well
+$suspiciousActivities = $user->detectSuspiciousActivity(request()->ip());
 
 // Returns array of suspicious activities:
 // [
@@ -95,6 +146,11 @@ $suspiciousActivities = $user->detectSuspiciousActivity();
 //         'type' => 'unusual_login_time',
 //         'hour' => 3,
 //         'message' => 'Login at unusual time: 3:00'
+//     ],
+//     [
+//         'type' => 'anonymous_ip',
+//         'found' => ['vpn'],
+//         'message' => 'Login through a VPN'
 //     ]
 // ]
 ```

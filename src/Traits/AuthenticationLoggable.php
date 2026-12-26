@@ -5,6 +5,7 @@ namespace Rappasoft\LaravelAuthenticationLog\Traits;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\Relations\MorphOne;
 use Rappasoft\LaravelAuthenticationLog\Models\AuthenticationLog;
+use Rappasoft\LaravelAuthenticationLog\Services\AnonymousIpService;
 
 trait AuthenticationLoggable
 {
@@ -193,7 +194,7 @@ trait AuthenticationLoggable
     }
 
     // Suspicious Activity Detection
-    public function detectSuspiciousActivity(): array
+    public function detectSuspiciousActivity(?string $ip = null): array
     {
         $suspicious = [];
 
@@ -241,6 +242,17 @@ trait AuthenticationLoggable
                     'message' => "Login at unusual time: {$currentHour}:00",
                 ];
             }
+        }
+
+        // Check for a VPN or Tor (if configured)
+        $found = $ip ? AnonymousIpService::check($ip) : [];
+        if (! empty($found)) {
+            $names = implode(' and ', array_map(fn (string $kind) => ['vpn' => 'a VPN', 'tor' => 'Tor'][$kind] ?? $kind, $found));
+            $suspicious[] = [
+                'type' => 'anonymous_ip',
+                'found' => $found,
+                'message' => "Login through {$names}",
+            ];
         }
 
         return $suspicious;

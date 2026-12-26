@@ -134,6 +134,12 @@ return [
 
         // Usual login hours (0-23)
         'usual_hours' => [9, 10, 11, 12, 13, 14, 15, 16, 17],
+
+        // Flag logins through a VPN or Tor. Off until you set a detector
+        'anonymous_ips' => [
+            'detector' => null,
+            'kinds' => ['vpn', 'tor'],
+        ],
     ],
 
     // Webhook configuration
@@ -232,6 +238,7 @@ When enabled, users will receive notifications for:
 - Multiple failed login attempts
 - Rapid location changes
 - Unusual login times (if enabled)
+- Logins through a VPN or Tor (if enabled)
 
 See the [Suspicious Activity documentation](https://rappasoft.com/docs/laravel-authentication-log/v6/usage/suspicious-activity) for more details.
 

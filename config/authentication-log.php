@@ -85,6 +85,15 @@ return [
 
         // Usual login hours (0-23)
         'usual_hours' => [9, 10, 11, 12, 13, 14, 15, 16, 17],
+
+        // Flag logins through a VPN or Tor. Off until you set a detector, a class that implements
+        // \Rappasoft\LaravelAuthenticationLog\Contracts\AnonymousIpDetector
+        // The one included sends the IP address of the login to a third party, so read the docs first:
+        // \Rappasoft\LaravelAuthenticationLog\Detectors\VpnDetection::class
+        'anonymous_ips' => [
+            'detector' => null,
+            'kinds' => ['vpn', 'tor'],
+        ],
     ],
 
     // Webhook configuration
