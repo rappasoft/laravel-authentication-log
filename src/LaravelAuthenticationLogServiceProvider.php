@@ -28,6 +28,7 @@ class LaravelAuthenticationLogServiceProvider extends PackageServiceProvider
             ->hasViews()
             ->hasMigration('create_authentication_log_table')
             ->hasMigration('add_new_features_to_authentication_log_table')
+            ->hasMigration('widen_suspicious_reason_in_authentication_log_table')
             ->hasCommand(PurgeAuthenticationLogCommand::class)
             ->hasCommand(ExportAuthenticationLogsCommand::class);
 

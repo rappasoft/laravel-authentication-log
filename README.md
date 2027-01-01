@@ -75,10 +75,12 @@ php artisan vendor:publish --provider="Rappasoft\LaravelAuthenticationLog\Larave
 php artisan migrate
 ```
 
+**For existing 6.x installations** follow the [6.1.4 upgrade guide](UPGRADE.md) to publish and run the migration that widens `suspicious_reason`. It preserves existing values and allows combined activity reports longer than 255 characters.
+
 **For existing installations (upgrading from v5.x or earlier):**
 ```bash
 # Update the package
-composer require "rappasoft/laravel-authentication-log:^6.1"
+composer require "rappasoft/laravel-authentication-log:^6.1.4"
 
 # Publish the migrations, including the upgrade
 php artisan vendor:publish --provider="Rappasoft\LaravelAuthenticationLog\LaravelAuthenticationLogServiceProvider" --tag="authentication-log-migrations"

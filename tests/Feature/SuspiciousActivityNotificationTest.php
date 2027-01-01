@@ -443,7 +443,7 @@ it('sends notification for multiple types of suspicious activity', function () {
     ]);
 
     // Create all logins relative to the same unusual hour used for detection.
-    $this->travelTo(now()->setTime(3, 0));
+    $this->travelTo(now()->subDay()->setTime(3, 0));
 
     $user = TestUser::factory()->create([
         'created_at' => now()->subMinutes(10),
@@ -484,10 +484,15 @@ it('sends notification for multiple types of suspicious activity', function () {
     request()->headers->set('User-Agent', 'Test Browser');
     Event::dispatch(new Login('web', $user, false));
 
-    Notification::assertSentTo($user, SuspiciousActivity::class, function ($notification) {
+    $login = $user->authentications()->successful()->suspicious()->sole();
+    expect(strlen($login->suspicious_reason))->toBeGreaterThan(255);
+    $stored = json_decode($login->suspicious_reason, true, 512, JSON_THROW_ON_ERROR);
+
+    Notification::assertSentTo($user, SuspiciousActivity::class, function ($notification) use ($stored) {
         $types = collect($notification->suspiciousActivities)->pluck('type')->toArray();
 
-        return in_array('multiple_failed_logins', $types, true)
+        return $stored === $notification->suspiciousActivities
+            && in_array('multiple_failed_logins', $types, true)
             && in_array('rapid_location_change', $types, true)
             && in_array('unusual_login_time', $types, true);
     });
