@@ -2,7 +2,7 @@
 
 All notable changes to `Laravel Authentication Log` will be documented in this file.
 
-### Unreleased
+### 6.1.3 - 2027-01-01
 
 - Test Laravel 12 on PHP 8.2–8.5 and Laravel 13 on PHP 8.3–8.6. Retire Laravel 11 CI jobs and their advisory exceptions while retaining runtime compatibility.
 - Allow Psalm 7 for development and run Composer validation and dependency audits in CI.
