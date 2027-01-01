@@ -442,6 +442,9 @@ it('sends notification for multiple types of suspicious activity', function () {
         'authentication-log.notifications.new-device.location' => false,
     ]);
 
+    // Create all logins relative to the same unusual hour used for detection.
+    $this->travelTo(now()->setTime(3, 0));
+
     $user = TestUser::factory()->create([
         'created_at' => now()->subMinutes(10),
     ]);
@@ -476,9 +479,6 @@ it('sends notification for multiple types of suspicious activity', function () {
         ],
     ]);
 
-    // Set time to unusual hour
-    \Illuminate\Support\Carbon::setTestNow(now()->setHour(3)->setMinute(0));
-
     // Trigger login which should detect multiple suspicious activities
     request()->server->set('REMOTE_ADDR', '192.168.1.1');
     request()->headers->set('User-Agent', 'Test Browser');
@@ -487,10 +487,10 @@ it('sends notification for multiple types of suspicious activity', function () {
     Notification::assertSentTo($user, SuspiciousActivity::class, function ($notification) {
         $types = collect($notification->suspiciousActivities)->pluck('type')->toArray();
 
-        // Should have multiple types of suspicious activity
-        return count($types) > 1;
+        return in_array('multiple_failed_logins', $types, true)
+            && in_array('rapid_location_change', $types, true)
+            && in_array('unusual_login_time', $types, true);
     });
 
-    // Reset time
-    \Illuminate\Support\Carbon::setTestNow();
+    $this->travelBack();
 });
