@@ -2,6 +2,12 @@
 
 All notable changes to `Laravel Authentication Log` will be documented in this file.
 
+### 6.1.3 - 2027-01-01
+
+- Test Laravel 12 on PHP 8.2–8.5 and Laravel 13 on PHP 8.3–8.6. Retire Laravel 11 CI jobs and their advisory exceptions while retaining runtime compatibility.
+- Allow Psalm 7 for development and run Composer validation and dependency audits in CI.
+- Correct the v6 documentation, PHP requirements and upgrade examples.
+
 ### 6.1.2 - 2026-10-09
 
 #### Fixed
@@ -14,7 +20,7 @@ All notable changes to `Laravel Authentication Log` will be documented in this f
 - Dependency resolution now defaults to stable releases. Laravel 11 CI allows only its known, unpatched upstream advisories in the temporary test installation.
 
 #### Compatibility
-- Laravel 11 compatibility is retained, but the framework is end of life and has unpatched security advisories. Production applications should use patched Laravel 12.69+ or 13.30+ releases. The test-only advisory exceptions do not disable Composer security blocking for applications using this package.
+- Laravel 11 compatibility is retained, but the framework is end of life and has unpatched security advisories. Production applications should use the latest patched Laravel 12 or 13 release. The test-only advisory exceptions do not disable Composer security blocking for applications using this package.
 
 ### 6.1.1 - 2026-07-04
 

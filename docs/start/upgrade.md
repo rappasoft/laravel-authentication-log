@@ -23,7 +23,7 @@ Version 6.x introduces new features that require additional database columns. Th
 ### 1. Update the Package
 
 ```bash
-composer update rappasoft/laravel-authentication-log
+composer require "rappasoft/laravel-authentication-log:^6.1"
 ```
 
 ### 2. Publish the Upgrade Migration
@@ -63,15 +63,15 @@ The following columns will be added to your `authentication_log` table:
 
 ## Requirements
 
-**Version 6.x requires Laravel 11.x, 12.x, or 13.x.** (Laravel 13.x support requires version 6.1+ and PHP 8.2+.)
+Authentication Log 6.1+ requires PHP 8.2 or later with Laravel 11 or 12, or PHP 8.3 or later with Laravel 13. Use the latest patched Laravel 12 or 13 release. Laravel 11 has reached the end of security support.
 
-If you're still using Laravel 10.x, please continue using version 3.x of this package. Version 6.x requires Laravel 11.x or newer.
+If you use Laravel 10, see Authentication Log 3.x. Upgrade Laravel before installing 6.x.
 
 ## What Happens to Existing Data?
 
 - ✅ **All existing authentication logs are preserved**
 - ✅ **No data is modified or deleted**
-- ✅ **Existing logs will have `null` values for new columns** (this is safe and expected)
+- ✅ **Existing logs receive the defaults above**, including `false` for the two boolean flags
 - ✅ **Only new authentication logs created after the upgrade will populate the new columns**
 
 ## Rollback
@@ -96,7 +96,7 @@ This shouldn't happen as the migration checks for column existence. If it does:
    >>> Schema::hasColumn('authentication_log', 'device_id')
    ```
 
-2. If columns already exist, you can skip the migration or manually remove the checks.
+2. Run `php artisan migrate:status` and compare the published migrations with the table schema. Resolve duplicate migrations before retrying.
 
 ### Existing Logs Don't Have Device IDs
 
@@ -151,25 +151,22 @@ After upgrading, verify everything works:
 
 ```php
 // In tinker or a test route
-$user = User::first();
+$user = \App\Models\User::firstOrFail();
 
 // Basic functionality (works on all Laravel versions)
 $user->authentications()->count();
 $user->lastLoginAt();
 
-// New features (Laravel 11+ only)
-if (\Rappasoft\LaravelAuthenticationLog\Helpers\LaravelVersion::supportsNewFeatures()) {
-    $user->getLoginStats();
-    $user->getDevices();
-    $user->getActiveSessions();
-}
+$user->getLoginStats();
+$user->getDevices();
+$user->getActiveSessions();
 ```
 
 ## Need Help?
 
 If you encounter any issues during the upgrade:
 
-1. Check the [main documentation](/docs/laravel-authentication-log)
+1. Check the [main documentation](https://rappasoft.com/docs/laravel-authentication-log)
 2. Review the [changelog](https://github.com/rappasoft/laravel-authentication-log/blob/main/CHANGELOG.md)
 3. Open an issue on [GitHub](https://github.com/rappasoft/laravel-authentication-log/issues)
 
@@ -177,8 +174,8 @@ If you encounter any issues during the upgrade:
 
 After upgrading:
 
-1. Review the [configuration options](/docs/laravel-authentication-log/start/configuration) for new features
-2. Check out the [usage examples](/docs/laravel-authentication-log/usage/getting-logs) for new features
-3. Configure [suspicious activity detection](/docs/laravel-authentication-log/usage/suspicious-activity)
-4. Set up [webhooks](/docs/laravel-authentication-log/usage/webhooks) if needed
+1. Review the [configuration options](https://rappasoft.com/docs/laravel-authentication-log/v6/start/configuration) for new features
+2. Check out the [usage examples](https://rappasoft.com/docs/laravel-authentication-log/v6/usage/getting-logs) for new features
+3. Configure [suspicious activity detection](https://rappasoft.com/docs/laravel-authentication-log/v6/usage/suspicious-activity)
+4. Set up [webhooks](https://rappasoft.com/docs/laravel-authentication-log/v6/usage/webhooks) if needed
 

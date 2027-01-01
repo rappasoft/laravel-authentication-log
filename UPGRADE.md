@@ -18,7 +18,7 @@ Version 6.x introduces new features that require additional database columns. Th
 
 1. **Update the package:**
    ```bash
-   composer update rappasoft/laravel-authentication-log
+   composer require "rappasoft/laravel-authentication-log:^6.1"
    ```
 
 2. **Publish the upgrade migration:**
@@ -50,9 +50,9 @@ The following columns will be added to your `authentication_log` table:
 
 ### Requirements
 
-**Version 6.x requires Laravel 11.x, 12.x, or 13.x.** (Laravel 13.x support requires version 6.1+ and PHP 8.2+.)
+Authentication Log 6.1+ requires PHP 8.2 or later with Laravel 11 or 12, or PHP 8.3 or later with Laravel 13. Use the latest patched Laravel 12 or 13 release. Laravel 11 has reached the end of security support.
 
-If you're still using Laravel 10.x, please continue using version 5.x of this package.
+If you use Laravel 10, see Authentication Log 3.x. Upgrade Laravel before installing 6.x.
 
 ### Rollback
 
@@ -72,7 +72,7 @@ This shouldn't happen as the migration checks for column existence. If it does, 
 
 **Issue: Existing logs don't have device_id**
 
-This is expected. Only new authentication logs will have device fingerprints. Existing logs will have `null` values for new columns, which is safe.
+This is expected. Only new authentication logs will have device fingerprints. Existing logs receive `false` for new boolean flags and `null` for other new columns.
 
 **Issue: Features not working after upgrade**
 

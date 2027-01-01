@@ -5,12 +5,16 @@ weight: 1
 
 ## Requirements
 
-- PHP 8.2 or higher
-- Laravel 11.x, 12.x, or 13.x
+Use the latest patched release of Laravel 12 or 13 and a [supported PHP version](https://www.php.net/supported-versions.php).
 
-Use Laravel 12.69+ or 13.30+ for new installations. Laravel 11 compatibility is retained, but it has reached the end of security support and its framework has unpatched [email validation](https://github.com/laravel/framework/security/advisories/GHSA-5vg9-5847-vvmq), [signed URL](https://github.com/advisories/GHSA-crmm-hgp2-wgrp), and [debug page](https://github.com/advisories/GHSA-jh5r-qr3c-85q8) advisories. Composer security checks may reject Laravel 11 installations; upgrading the framework is the remedy.
+| Laravel | Authentication Log | PHP versions tested in CI |
+| --- | --- | --- |
+| 12.x | 6.x | 8.2–8.5 |
+| 13.x | 6.1+ | 8.3–8.6 |
 
-**Note:** For Laravel 10.x support, please use version 3.x of this package.
+Authentication Log 6.1+ still accepts Laravel 11 with PHP 8.2 or later. Laravel 11 has reached the end of [security support](https://laravel.com/docs/releases#support-policy). CI no longer tests it. If Composer blocks installation on Laravel 11, upgrade Laravel and keep Composer's security checks enabled.
+
+For legacy Laravel 10 applications, see Authentication Log 3.x. Upgrade Laravel before installing 6.x.
 
 ## Installation
 
@@ -46,7 +50,7 @@ For Slack notifications, ensure you have the Slack notification channel configur
 
 After installation, you should:
 
-1. [Configure the package](/docs/laravel-authentication-log/start/configuration)
+1. [Configure the package](https://rappasoft.com/docs/laravel-authentication-log/v6/start/configuration)
 2. Add the `AuthenticationLoggable` trait to your User model
 3. Publish and run migrations
 4. (Optional) Configure notifications and webhooks

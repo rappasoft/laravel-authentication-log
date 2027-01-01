@@ -26,7 +26,7 @@
         "pestphp/pest": "^3.7|^4.0|^5.0",
         "pestphp/pest-plugin-laravel": "^3.1|^4.0|^5.0",
         "spatie/laravel-ray": "^1.29",
-        "vimeo/psalm": "^4.20|^5.0|^6.6"
+        "vimeo/psalm": "^4.20|^5.0|^6.6|^7.0"
     },
     "autoload": {
         "psr-4": {
