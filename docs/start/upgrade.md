@@ -3,6 +3,22 @@ title: Upgrade Guide
 weight: 3
 ---
 
+## Upgrading an existing 6.x installation to 6.1.4
+
+When several suspicious activity checks trigger on one login, the encoded reasons can exceed the original 255-character limit. Version 6.1.4 stores them as nullable long text. Existing applications need the new migration even if earlier migrations have already run.
+
+Back up the authentication log and check `authentication-log.table_name` and `authentication-log.db_connection`. Update the package and publish without `--force` to preserve existing migrations.
+
+```bash
+composer require "rappasoft/laravel-authentication-log:^6.1.4"
+php artisan vendor:publish --provider="Rappasoft\LaravelAuthenticationLog\LaravelAuthenticationLogServiceProvider" --tag="authentication-log-migrations"
+php artisan migrate:status
+```
+
+Review the pending migrations before running `php artisan migrate`. On an up-to-date 6.x database, expect `*_widen_suspicious_reason_in_authentication_log_table.php`. If you renamed a published migration, check for a duplicate create or feature migration first. Schedule the column change during a maintenance window if your database needs to lock a large table.
+
+The widening migration preserves existing reasons and nulls. Rolling back this migration leaves the column wide so older code can still read long reasons. It cannot recover data previously truncated by the database.
+
 ## Upgrading from v5.x (or earlier) to v6.x
 
 Version 6.x introduces new features that require additional database columns. This guide will help you upgrade your existing installation safely.
@@ -23,7 +39,7 @@ Version 6.x introduces new features that require additional database columns. Th
 ### 1. Update the Package
 
 ```bash
-composer require "rappasoft/laravel-authentication-log:^6.1"
+composer require "rappasoft/laravel-authentication-log:^6.1.4"
 ```
 
 ### 2. Publish the Upgrade Migration
@@ -32,9 +48,10 @@ composer require "rappasoft/laravel-authentication-log:^6.1"
 php artisan vendor:publish --provider="Rappasoft\LaravelAuthenticationLog\LaravelAuthenticationLogServiceProvider" --tag="authentication-log-migrations"
 ```
 
-This will publish both:
+The package publishes three migrations.
 - The main migration (if you haven't published it before)
 - The upgrade migration (`*_add_new_features_to_authentication_log_table.php`)
+- The widening migration (`*_widen_suspicious_reason_in_authentication_log_table.php`)
 
 ### 3. Run the Migrations
 
@@ -59,7 +76,7 @@ The following columns will be added to your `authentication_log` table:
 | `is_trusted` | boolean | `false` | Whether the device is trusted |
 | `last_activity_at` | timestamp (nullable) | `null` | Last activity timestamp |
 | `is_suspicious` | boolean | `false` | Suspicious activity flag |
-| `suspicious_reason` | string (nullable) | `null` | Reason for suspicious flag |
+| `suspicious_reason` | long text (nullable) | `null` | Reason for suspicious flag |
 
 ## Requirements
 
@@ -76,13 +93,7 @@ If you use Laravel 10, see Authentication Log 3.x. Upgrade Laravel before instal
 
 ## Rollback
 
-If you need to rollback the upgrade migration:
-
-```bash
-php artisan migrate:rollback --step=1
-```
-
-**⚠️ Warning:** This will remove the new columns and delete any data stored in them.
+The 6.1.4 widening migration intentionally leaves the column wide on rollback. Rolling back the earlier feature migration drops its columns and their contents. Back up the table and review the migration batch before rolling back. Older application code can use the widened column without a schema rollback.
 
 ## Troubleshooting
 

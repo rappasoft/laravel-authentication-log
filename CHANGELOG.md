@@ -2,6 +2,12 @@
 
 All notable changes to `Laravel Authentication Log` will be documented in this file.
 
+### 6.1.4 - 2027-01-01
+
+- Store combined suspicious activity reasons in a nullable long text column. The JSON for several simultaneous signals can exceed 255 characters and prevent strict databases from recording a login.
+- Existing installations must [publish and run the widening migration](UPGRADE.md). It preserves existing values and leaves the wider column in place on rollback.
+- Use the configured authentication log connection and table in the published migrations.
+
 ### 6.1.3 - 2027-01-01
 
 - Test Laravel 12 on PHP 8.2–8.5 and Laravel 13 on PHP 8.3–8.6. Retire Laravel 11 CI jobs and their advisory exceptions while retaining runtime compatibility.

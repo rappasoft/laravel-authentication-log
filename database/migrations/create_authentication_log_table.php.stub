@@ -8,7 +8,8 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create(config('authentication-log.table_name'), function (Blueprint $table) {
+        $schema = Schema::connection(config('authentication-log.db_connection'));
+        $schema->create(config('authentication-log.table_name'), function (Blueprint $table) {
             $table->id();
             $table->morphs('authenticatable');
             $table->string('ip_address', 45)->nullable();
@@ -23,12 +24,13 @@ return new class extends Migration
             $table->boolean('cleared_by_user')->default(false);
             $table->json('location')->nullable();
             $table->boolean('is_suspicious')->default(false);
-            $table->string('suspicious_reason')->nullable();
+            $table->longText('suspicious_reason')->nullable();
         });
     }
 
     public function down(): void
     {
-        Schema::dropIfExists(config('authentication-log.table_name'));
+        Schema::connection(config('authentication-log.db_connection'))
+            ->dropIfExists(config('authentication-log.table_name'));
     }
 };

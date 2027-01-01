@@ -14,13 +14,17 @@ php artisan vendor:publish --provider="Rappasoft\LaravelAuthenticationLog\Larave
 php artisan migrate
 ```
 
-### Upgrading from v3.x or Earlier
+### Upgrading an existing 6.x installation
+
+Follow the [6.1.4 upgrade guide](https://rappasoft.com/docs/laravel-authentication-log/v6/start/upgrade) to publish and run the migration that widens `suspicious_reason`. Publishing without `--force` preserves the migrations already in your application.
+
+### Upgrading from v5.x or Earlier
 
 If you're upgrading from an older version, the package includes an upgrade migration that will safely add new columns to your existing `authentication_log` table:
 
 ```bash
 # Update the package
-composer require "rappasoft/laravel-authentication-log:^6.1"
+composer require "rappasoft/laravel-authentication-log:^6.1.4"
 
 # Publish migrations (includes upgrade migration)
 php artisan vendor:publish --provider="Rappasoft\LaravelAuthenticationLog\LaravelAuthenticationLogServiceProvider" --tag="authentication-log-migrations"
