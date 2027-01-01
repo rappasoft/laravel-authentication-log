@@ -20,7 +20,7 @@ If you're upgrading from an older version, the package includes an upgrade migra
 
 ```bash
 # Update the package
-composer update rappasoft/laravel-authentication-log
+composer require "rappasoft/laravel-authentication-log:^6.1"
 
 # Publish migrations (includes upgrade migration)
 php artisan vendor:publish --provider="Rappasoft\LaravelAuthenticationLog\LaravelAuthenticationLogServiceProvider" --tag="authentication-log-migrations"
@@ -35,9 +35,9 @@ The upgrade migration (`*_add_new_features_to_authentication_log_table.php`) wil
 - Preserve all existing data
 - Set safe default values for new columns
 
-**Note:** Existing authentication logs will have `null` values for new columns (`device_id`, `device_name`, etc.). Only new logs created after the upgrade will populate these fields.
+Existing logs receive `false` for new boolean flags and `null` for other new columns.
 
-For detailed upgrade instructions, see the [Upgrade Guide](/docs/laravel-authentication-log/start/upgrade).
+For detailed upgrade instructions, see the [Upgrade Guide](https://rappasoft.com/docs/laravel-authentication-log/v6/start/upgrade).
 
 You can publish the view/email files with:
 ```bash
@@ -229,7 +229,7 @@ When enabled, users will receive notifications for:
 - Rapid location changes
 - Unusual login times (if enabled)
 
-See the [Suspicious Activity documentation](/docs/laravel-authentication-log/usage/suspicious-activity) for more details.
+See the [Suspicious Activity documentation](https://rappasoft.com/docs/laravel-authentication-log/v6/usage/suspicious-activity) for more details.
 
 ## Webhook Configuration
 

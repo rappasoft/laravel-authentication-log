@@ -5,9 +5,9 @@ weight: 1
 
 ## Quick Start Guide
 
-1. [Installation](/docs/laravel-authentication-log/start/installation) - Install the package via Composer
-2. [Configuration](/docs/laravel-authentication-log/start/configuration) - Configure the package and add traits to your models
-3. [Upgrade Guide](/docs/laravel-authentication-log/start/upgrade) - Upgrade from v3.x to v4.x
+1. [Installation](https://rappasoft.com/docs/laravel-authentication-log/v6/start/installation) - Install the package via Composer
+2. [Configuration](https://rappasoft.com/docs/laravel-authentication-log/v6/start/configuration) - Configure the package and add traits to your models
+3. [Upgrade Guide](https://rappasoft.com/docs/laravel-authentication-log/v6/start/upgrade) - Upgrade from v5.x or earlier to v6.x
 
 ## Documentation Sections
 

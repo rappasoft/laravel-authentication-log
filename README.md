@@ -44,9 +44,9 @@ See the [documentation](https://rappasoft.com/docs/laravel-authentication-log) f
  12.x     | 5.x, 6.x          | All features (device fingerprinting, suspicious activity, webhooks, session management, etc.)
  13.x     | 6.1+              | All features (device fingerprinting, suspicious activity, webhooks, session management, etc.)
 
-**Note:** Version 6.1+ requires Laravel 11.x, 12.x, or 13.x and PHP 8.2+. Version 5.x also supports Laravel 11.x and 12.x. For Laravel 10.x support, please use version 3.x.
+Authentication Log 6.1+ requires PHP 8.2 or later. Laravel 13 requires PHP 8.3 or later.
 
-For new installations, use an updated Laravel 12.x or 13.x release. Laravel 11 compatibility is retained, but its unpatched framework security advisories can block Composer installation; see the [installation requirements](docs/start/installation.md).
+Use the latest patched Laravel 12 or 13 release. Laravel 11 remains compatible but has reached the end of security support. See the [installation requirements](docs/start/installation.md) for details.
 
 ## Installation
 
@@ -78,9 +78,9 @@ php artisan migrate
 **For existing installations (upgrading from v5.x or earlier):**
 ```bash
 # Update the package
-composer update rappasoft/laravel-authentication-log
+composer require "rappasoft/laravel-authentication-log:^6.1"
 
-# Publish the upgrade migration (if upgrading from v3.x or earlier)
+# Publish the migrations, including the upgrade
 php artisan vendor:publish --provider="Rappasoft\LaravelAuthenticationLog\LaravelAuthenticationLogServiceProvider" --tag="authentication-log-migrations"
 
 # Run the migrations (the upgrade migration will only add columns if they don't exist)
