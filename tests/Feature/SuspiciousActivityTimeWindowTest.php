@@ -6,6 +6,9 @@ use Rappasoft\LaravelAuthenticationLog\Tests\TestUser;
 beforeEach(function () {
     $this->loadLaravelMigrations();
     $this->artisan('migrate', ['--database' => 'testing'])->run();
+
+    // Keep the fixture timestamps and the inclusive one-hour cutoff on the same second.
+    $this->freezeSecond();
 });
 
 it('includes failed logins from exactly 1 hour ago', function () {
