@@ -5,7 +5,7 @@
 
 @if (!empty($suspiciousActivities))
 @foreach ($suspiciousActivities as $activity)
-- **{{ $activity['type'] === 'multiple_failed_logins' ? __('Multiple Failed Logins') : ($activity['type'] === 'rapid_location_change' ? __('Rapid Location Change') : __('Unusual Login Time')) }}:** {{ $activity['message'] }}
+- **{{ $activity['type'] === 'multiple_failed_logins' ? __('Multiple Failed Logins') : ($activity['type'] === 'rapid_location_change' ? __('Rapid Location Change') : ($activity['type'] === 'anonymous_ip' ? __('VPN or Tor') : __('Unusual Login Time'))) }}:** {{ $activity['message'] }}
 @endforeach
 @endif
 

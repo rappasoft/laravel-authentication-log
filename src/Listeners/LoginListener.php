@@ -94,7 +94,7 @@ class LoginListener
             }
 
             // Detect suspicious activity
-            $suspiciousActivities = $user->detectSuspiciousActivity();
+            $suspiciousActivities = $user->detectSuspiciousActivity($ip);
             $isSuspicious = ! empty($suspiciousActivities);
             $suspiciousReason = $isSuspicious ? json_encode($suspiciousActivities) : null;
 

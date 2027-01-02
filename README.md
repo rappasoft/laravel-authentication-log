@@ -19,7 +19,7 @@ Laravel Authentication Log is a comprehensive package which tracks your user's a
 - ✅ **Session Restoration Prevention** - Automatically prevents duplicate log entries from page refreshes and remember me cookies
 
 ### Advanced Features
-- 🔒 **Suspicious Activity Detection** - Automatically detects multiple failed logins, rapid location changes, and unusual login times
+- 🔒 **Suspicious Activity Detection** - Automatically detects multiple failed logins, rapid location changes, unusual login times, and optionally logins through a VPN or Tor
 - 📊 **Statistics & Insights** - Get comprehensive login statistics including total logins, failed attempts, unique devices, and more
 - 🔐 **Session Management** - View active sessions, revoke specific sessions, or logout all other devices
 - 🛡️ **Device Trust Management** - Mark devices as trusted, manage device names, and require trusted devices for sensitive actions
